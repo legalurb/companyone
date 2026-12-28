@@ -239,20 +239,20 @@ button,input,textarea{font:inherit;color:inherit}
 .step__a{display:inline-flex;align-items:center;gap:.6em;margin-top:14px;padding-bottom:3px;border-bottom:2px solid var(--red-x);color:var(--cream);font-family:Archivo,sans-serif;font-weight:800;text-decoration:none}
 .step__a:hover .btn__star{transform:translateX(.32em)}
 .porta-video{display:flex;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);border:1px solid rgba(246,241,231,.3);border-radius:20px;overflow:hidden;background:rgba(246,241,231,.045);color:var(--cream);text-decoration:none}
-.porta-video__img{flex:1.2 1 320px;min-height:210px;background:#E6E3DD url("../video/tour-poster.jpg") center/cover no-repeat}
+.porta-video__img{flex:1.2 1 320px;min-height:210px;background:#13213A url("../video/filme-capa.jpg") center/cover no-repeat}
 .porta-video__txt{flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(22px,3vw,36px)}
 .porta-video__t{font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.04;letter-spacing:-.012em}
 .porta-video__d{color:var(--mist)}
 .porta-video:hover .btn__star{transform:translateX(.32em)}
 
-/* ---------- plataforma: o passeio em vídeo ---------- */
+/* ---------- plataforma: o vídeo de apresentação ---------- */
 .tour{position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(68px,8.4vw,112px);color:var(--cream);background-color:#0D1729;background-image:url("../img/grain-l.png"),linear-gradient(180deg,#13223D 0%,#0D1729 42%,#0A1322 100%)}
 .tour .soft{color:var(--fog)}
 .tour__lead{margin-top:20px}
 .tour__stage{position:relative;display:flex;flex-direction:column;width:100%;max-width:1400px;margin:clamp(28px,4vw,52px) auto 0;padding-left:var(--pad);padding-right:var(--pad)}
 .tour__stage::before{content:"";position:absolute;top:-12%;left:50%;width:min(1560px,160vw);height:124%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(66,110,184,.44) 0%,rgba(58,98,164,.15) 46%,rgba(58,98,164,0) 74%);pointer-events:none}
 .tour__main,.tour__under,.tour__side{display:contents}
-.tour__frame{position:relative;order:1;aspect-ratio:1920/1096;border-radius:clamp(12px,1.6vw,20px);overflow:hidden;background:#E6E3DD url("../video/tour-poster.jpg") center/cover no-repeat;box-shadow:0 0 0 1px rgba(246,241,231,.2),0 36px 90px rgba(2,6,16,.62)}
+.tour__frame{position:relative;order:1;aspect-ratio:16/9;border-radius:clamp(12px,1.6vw,20px);overflow:hidden;background:#13213A url("../video/filme-capa.jpg") center/cover no-repeat;box-shadow:0 0 0 1px rgba(246,241,231,.2),0 36px 90px rgba(2,6,16,.62)}
 .tour__video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .tour__big{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.7em;min-height:56px;padding:0 1.6em 0 1.3em;border:0;border-radius:999px;background:var(--red);color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:1rem;line-height:1;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 16px 44px rgba(2,6,16,.5);cursor:pointer}
 .tour__big:hover{background:var(--red-d)}
@@ -513,8 +513,8 @@ button,input,textarea{font:inherit;color:inherit}
   .tour__frame{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);border-radius:0;box-shadow:0 30px 70px rgba(2,6,16,.6)}
 }
 @media (max-width:700px){
-  .tour__frame{aspect-ratio:1/1;background-image:url("../video/tour-poster-m.jpg")}
-  .tour__btn--full{display:none}
+  .tour__frame{aspect-ratio:16/9}
+  .tour__big{min-height:50px;padding:0 1.3em 0 1.05em;font-size:.95rem}
 }
 @media (max-width:680px){
   .btn{padding-left:1.2em;padding-right:1.2em}

@@ -579,7 +579,7 @@
     btVolta.addEventListener('click', function () { feito.hidden = true; form.hidden = false; });
   }
 
-  /* ---------- plataforma: passeio em vídeo, em partes ---------- */
+  /* ---------- plataforma: vídeo de apresentação, em partes ---------- */
   var tour = $('.js-tour');
   if (tour) {
     var segs = $$('.tour__seg'), fills = $$('.tour__fill');
@@ -587,28 +587,25 @@
     var btPlay = $('.js-tour-play'), btPlayT = $('.js-tour-play-t');
     var icoPause = $('.js-tour-ico-pause'), icoPlay = $('.js-tour-ico-play');
     var btFull = $('.js-tour-full'), btBig = $('.js-tour-big');
-    // paisagem (tela inteira da gravação) e celular (recorte quadrado, mesmo tempo de cada parte)
     var VIDEOS = {
-      grande: BASE + 'assets/video/tour-1920.8ea1ebaf.mp4', medio: BASE + 'assets/video/tour-1280.61ebe027.mp4',
-      celular: BASE + 'assets/video/tour-m1080.1c98ea88.mp4', celularLeve: BASE + 'assets/video/tour-m720.d95c8a72.mp4'
+      grande: BASE + 'assets/video/filme-1920.2d5e58a3.mp4', medio: BASE + 'assets/video/filme-1280.46c76503.mp4', leve: BASE + 'assets/video/filme-854.32f2787a.mp4'
     };
     var telaCel = window.matchMedia ? window.matchMedia('(max-width: 700px)') : null;
     var inicios = segs.map(function (b) { return parseFloat(b.getAttribute('data-t')); });
-    var duracao = parseFloat(tour.getAttribute('data-dur')) || 57;
+    var duracao = parseFloat(tour.getAttribute('data-dur')) || 124.56;
     var rede = navigator.connection || {};
     var poupaDados = !!rede.saveData;
     var redeLenta = poupaDados || /2g|3g/.test(rede.effectiveType || '');
-    var semAuto = semMovimento || poupaDados;
-    var carregado = false, parouNaMao = false, naTela = false, parte = 0, girando = false, pulo = null, noAr = '';
+    var carregado = false, parte = 0, girando = false, pulo = null, noAr = '';
 
     // com o script ligado, os controles são os da página; sem ele, ficam os do navegador
     tour.controls = false;
-    tour.muted = true;
 
     var arquivo = function () {
-      if (telaCel && telaCel.matches) return redeLenta ? VIDEOS.celularLeve : VIDEOS.celular;
+      if (telaCel && telaCel.matches) return redeLenta ? VIDEOS.leve : VIDEOS.medio;
       var pontos = Math.max(document.documentElement.clientWidth, window.innerWidth || 0) * Math.min(window.devicePixelRatio || 1, 2.5);
-      return pontos >= 1500 && !redeLenta ? VIDEOS.grande : VIDEOS.medio;
+      if (redeLenta) return VIDEOS.leve;
+      return pontos >= 1800 ? VIDEOS.grande : VIDEOS.medio;
     };
     var carrega = function () {
       if (carregado) return;
@@ -664,7 +661,6 @@
     };
     var vaiPara = function (i) {
       var t = inicios[i] + 0.03;
-      parouNaMao = false;
       if (tour.readyState >= 1) { try { tour.currentTime = t; } catch (err) { pulo = t; } }
       else pulo = t;
       mostraParte(i, true);
@@ -685,15 +681,13 @@
     tour.addEventListener('seeked', pinta);
     tour.addEventListener('click', function () {
       if (tour.controls) return;
-      if (tour.paused) { parouNaMao = false; toca(); }
-      else { parouNaMao = true; tour.pause(); }
+      if (tour.paused) toca(); else tour.pause();
     });
     segs.forEach(function (b, i) { b.addEventListener('click', function () { vaiPara(i); }); });
     btPlay.addEventListener('click', function () {
-      if (tour.paused) { parouNaMao = false; toca(); }
-      else { parouNaMao = true; tour.pause(); }
+      if (tour.paused) toca(); else tour.pause();
     });
-    btBig.addEventListener('click', function () { parouNaMao = false; toca(); });
+    btBig.addEventListener('click', toca);
 
     btFull.addEventListener('click', function () {
       carrega();
@@ -712,7 +706,6 @@
     tour.addEventListener('webkitbeginfullscreen', function () { tour.controls = true; });
     tour.addEventListener('webkitendfullscreen', function () {
       tour.controls = false;
-      if (!parouNaMao && naTela && !semAuto) toca();
     });
 
     // virou o celular ou mudou o tamanho da janela: troca o corte e segue do mesmo ponto
@@ -731,28 +724,20 @@
 
     botao(false);
     mostraParte(0, false);
-    if (semAuto || !('IntersectionObserver' in window)) {
+    // o vídeo tem fala: só toca quando a pessoa pede, e pausa quando sai da tela
+    btBig.hidden = false;
+    tour.addEventListener('ended', function () {
+      if (emTelaCheia() && document.exitFullscreen) document.exitFullscreen();
+      tour.currentTime = 0;
       btBig.hidden = false;
-    } else {
-      // começa a baixar um pouco antes de entrar na tela e toca só enquanto está à vista
-      var perto = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return;
-        carrega();
-        tour.preload = 'auto';
-        perto.disconnect();
-      }, { rootMargin: '700px 0px' });
-      perto.observe(tour);
+      botao(false);
+    });
+    if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          naTela = e.isIntersecting && e.intersectionRatio >= 0.45;
-          if (naTela) { if (!parouNaMao && tour.paused && !document.hidden) toca(); }
-          else if (!tour.paused && !emTelaCheia()) tour.pause();
+          if (!e.isIntersecting && !tour.paused && !emTelaCheia() && !tour.controls) tour.pause();
         });
-      }, { threshold: [0, 0.2, 0.45, 0.7, 1] }).observe(tour);
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) { if (!tour.paused) tour.pause(); }
-        else if (naTela && !parouNaMao) toca();
-      });
+      }, { threshold: 0 }).observe(tour);
     }
   }
 

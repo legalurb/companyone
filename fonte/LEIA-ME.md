@@ -22,4 +22,4 @@ Os testes precisam do Python com Playwright e do Google Chrome em `/usr/bin/goog
 - Faixa de lançamento no topo: `src/partes/aviso.html`.
 - Dúvidas frequentes: lista `FAQ` em `build.py`.
 - Imagem que aparece quando o link é enviado: `assets/img/capa.jpg`, desenhada em `og/capa.html`.
-- Vídeo: os arquivos prontos ficam em `site/assets/video/`. `video/tour.py` guarda como o primeiro corte foi feito.
+- Vídeo de apresentação: os arquivos prontos (`filme-*`, a capa e a legenda) ficam em `site/assets/video/`. As partes e os tempos ficam em `src/partes/_tour.html`. O passeio antigo pela plataforma saiu do ar em 28/12/2026 e continua no histórico do repositório; `video/tour.py` guarda como ele foi cortado.
