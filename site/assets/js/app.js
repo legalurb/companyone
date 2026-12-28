@@ -582,17 +582,25 @@
   /* ---------- plataforma: vídeo de apresentação, em partes ---------- */
   var tour = $('.js-tour');
   if (tour) {
-    var segs = $$('.tour__seg'), fills = $$('.tour__fill');
+    var abas = $$('.tour__aba'), listas = $$('.tour__segs');
+    var segs, fills, inicios, duracao, nome;
     var capBox = $('.js-tour-cap'), capT = $('.js-tour-t'), capD = $('.js-tour-d');
     var btPlay = $('.js-tour-play'), btPlayT = $('.js-tour-play-t');
     var icoPause = $('.js-tour-ico-pause'), icoPlay = $('.js-tour-ico-play');
     var btFull = $('.js-tour-full'), btBig = $('.js-tour-big');
     var VIDEOS = {
-      grande: BASE + 'assets/video/filme-1920.2d5e58a3.mp4', medio: BASE + 'assets/video/filme-1280.46c76503.mp4', leve: BASE + 'assets/video/filme-854.32f2787a.mp4'
+      abertura: {
+        grande: BASE + 'assets/video/abertura-1920.420c7111.mp4', medio: BASE + 'assets/video/abertura-1280.53033a2e.mp4', leve: BASE + 'assets/video/abertura-854.3513627b.mp4',
+        capa: BASE + 'assets/video/abertura-capa.8a6b42d6.jpg', legenda: BASE + 'assets/video/abertura.c4cc38ed.vtt', codigo: 1,
+        rotulo: 'Vídeo com fala: como a Company One ajuda a abrir ou regularizar a sua empresa'
+      },
+      filme: {
+        grande: BASE + 'assets/video/filme-1920.32420101.mp4', medio: BASE + 'assets/video/filme-1280.207f79bc.mp4', leve: BASE + 'assets/video/filme-854.24a8af15.mp4',
+        capa: BASE + 'assets/video/filme-capa.f24076b0.jpg', legenda: BASE + 'assets/video/filme.d283c410.vtt', codigo: 2,
+        rotulo: 'Vídeo com fala: a equipe interna que cuida da gestão da sua empresa'
+      }
     };
     var telaCel = window.matchMedia ? window.matchMedia('(max-width: 700px)') : null;
-    var inicios = segs.map(function (b) { return parseFloat(b.getAttribute('data-t')); });
-    var duracao = parseFloat(tour.getAttribute('data-dur')) || 124.56;
     var rede = navigator.connection || {};
     var poupaDados = !!rede.saveData;
     var redeLenta = poupaDados || /2g|3g/.test(rede.effectiveType || '');
@@ -601,11 +609,32 @@
     // com o script ligado, os controles são os da página; sem ele, ficam os do navegador
     tour.controls = false;
 
+    // cada vídeo tem a sua lista de partes
+    var separa = function (qual) {
+      nome = qual;
+      listas.forEach(function (l) {
+        var minha = l.getAttribute('data-video') === qual;
+        l.hidden = !minha;
+        if (minha) {
+          segs = $$('.tour__seg', l); fills = $$('.tour__fill', l);
+          inicios = segs.map(function (b) { return parseFloat(b.getAttribute('data-t')); });
+          duracao = parseFloat(l.getAttribute('data-dur'));
+        }
+      });
+      abas.forEach(function (b) {
+        var minha = b.getAttribute('data-video') === qual;
+        b.classList.toggle('is-on', minha);
+        b.setAttribute('aria-pressed', minha ? 'true' : 'false');
+      });
+    };
+    separa('abertura');
+
     var arquivo = function () {
-      if (telaCel && telaCel.matches) return redeLenta ? VIDEOS.leve : VIDEOS.medio;
+      var v = VIDEOS[nome];
+      if (telaCel && telaCel.matches) return redeLenta ? v.leve : v.medio;
       var pontos = Math.max(document.documentElement.clientWidth, window.innerWidth || 0) * Math.min(window.devicePixelRatio || 1, 2.5);
-      if (redeLenta) return VIDEOS.leve;
-      return pontos >= 1800 ? VIDEOS.grande : VIDEOS.medio;
+      if (redeLenta) return v.leve;
+      return pontos >= 1800 ? v.grande : v.medio;
     };
     var carrega = function () {
       if (carregado) return;
@@ -618,7 +647,7 @@
     var contou = {};
     var mostraParte = function (i, anima) {
       parte = i;
-      if (anima && !tour.paused && !contou[i]) { contou[i] = true; mede('video', { a: 'parte', n: i + 1 }); }
+      if (anima && !tour.paused && !contou[nome + i]) { contou[nome + i] = true; mede('video', { a: 'parte', n: i + 1, v: VIDEOS[nome].codigo }); }
       segs.forEach(function (b, k) {
         if (k === i) { b.classList.add('is-on'); b.setAttribute('aria-current', 'true'); }
         else { b.classList.remove('is-on'); b.removeAttribute('aria-current'); }
@@ -675,7 +704,7 @@
     tour.addEventListener('play', function () {
       botao(true);
       if (!girando) gira();
-      if (!contou.inicio) { contou.inicio = true; mede('video', { a: 'inicio', c: telaCel && telaCel.matches ? 'cel' : 'pc' }); }
+      if (!contou[nome]) { contou[nome] = true; mede('video', { a: 'inicio', c: telaCel && telaCel.matches ? 'cel' : 'pc', v: VIDEOS[nome].codigo }); }
     });
     tour.addEventListener('pause', function () { botao(false); pinta(); });
     tour.addEventListener('seeked', pinta);
@@ -683,7 +712,9 @@
       if (tour.controls) return;
       if (tour.paused) toca(); else tour.pause();
     });
-    segs.forEach(function (b, i) { b.addEventListener('click', function () { vaiPara(i); }); });
+    listas.forEach(function (l) {
+      $$('.tour__seg', l).forEach(function (b, i) { b.addEventListener('click', function () { vaiPara(i); }); });
+    });
     btPlay.addEventListener('click', function () {
       if (tour.paused) toca(); else tour.pause();
     });
@@ -722,8 +753,32 @@
       else if (telaCel.addListener) telaCel.addListener(trocaCorte);
     }
 
+    // troca de vídeo: volta para a capa e espera a pessoa pedir para assistir
+    var escolhe = function (qual) {
+      if (qual === nome) return;
+      tour.pause();
+      separa(qual);
+      var v = VIDEOS[nome];
+      carregado = false; noAr = ''; pulo = null;
+      tour.poster = v.capa;
+      tour.setAttribute('aria-label', v.rotulo);
+      var fonte = $('source', tour), faixa = $('track', tour);
+      fonte.src = v.medio;
+      faixa.src = v.legenda;
+      tour.removeAttribute('src');
+      tour.load();
+      btBig.hidden = false;
+      botao(false);
+      mostraParte(0, false);
+      pinta();
+    };
+    abas.forEach(function (b) { b.addEventListener('click', function () { escolhe(b.getAttribute('data-video')); }); });
+    var peloLink = function () { if (location.hash === '#video-2') escolhe('filme'); else if (location.hash === '#video-1') escolhe('abertura'); };
+    window.addEventListener('hashchange', peloLink);
+
     botao(false);
     mostraParte(0, false);
+    peloLink();
     // o vídeo tem fala: só toca quando a pessoa pede, e pausa quando sai da tela
     btBig.hidden = false;
     tour.addEventListener('ended', function () {

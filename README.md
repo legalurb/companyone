@@ -2,7 +2,7 @@
 
 Site da Company One: https://companyone.com.br
 
-- `site/`: o que vai ao ar (HTML, CSS, fontes, imagens e o vídeo da plataforma em `site/assets/video/`).
+- `site/`: o que vai ao ar (HTML, CSS, fontes, imagens e os vídeos em `site/assets/video/`).
   Três páginas: a inicial (para quem já tem empresa), `abrir/` (para quem vai abrir) e `nome/` (teste de nome).
 - `deploy/`: instalação no servidor, atualização automática e painel de visitas.
 

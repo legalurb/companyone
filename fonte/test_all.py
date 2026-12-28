@@ -187,7 +187,7 @@ with sync_playwright() as p:
     ok(cod[:1] == ['5611-2/01'], f'pizzaria delivery -> CNAE {cod}')
     ok(pg.get_attribute('.js-cnae-wa', 'href').startswith('https://wa.me/?text='), 'texto do contador abre o WhatsApp para a pessoa escolher o contador (sem número fixo)')
     ok(espera_evento(pg, lambda e: e.get('t') == 'cnae') and all('pizzaria' not in json.dumps(e).lower() for e in eventos), 'geração contada sem enviar o texto digitado')
-    ok(pg.get_attribute('.porta-video', 'href') == '../#plataforma', 'porta para o vídeo aponta para a plataforma na página inicial')
+    ok(pg.get_attribute('.porta-video', 'href') == '../#video-1', 'porta para o vídeo aponta para a plataforma na página inicial')
     ok(not pg.erros, 'sem erros no console' + (' ' + str(pg.erros[:3]) if pg.erros else '')); pg.erros.clear()
 
     # ------------------------------------------------------------ 6) página do teste de nome

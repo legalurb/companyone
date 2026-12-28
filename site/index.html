@@ -25,7 +25,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-900-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=6645b4d3">
+<link rel="stylesheet" href="assets/css/styles.css?v=88f37029">
 <script>document.documentElement.className += ' js';</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Company One","url":"https://companyone.com.br/","logo":"https://companyone.com.br/assets/img/icon-512.png","description":"O escritório de IA da sua empresa.","areaServed":{"@type":"Country","name":"Brasil"},"sameAs":["https://www.instagram.com/companyone.ia/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "São três planos, por mês: Studio, R$ 490, com até 3 funcionários de IA; Suíte, R$ 1.290, com até 7; e HQ, R$ 2.890, com até 15. Dá para começar pequeno e mudar de plano quando a empresa crescer."}}, {"@type": "Question", "name": "Preciso entender de tecnologia?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você pede por texto ou por áudio, do jeito que falaria com alguém da sua equipe."}}, {"@type": "Question", "name": "Vocês atendem na minha cidade?", "acceptedAnswer": {"@type": "Answer", "text": "Atendemos. A Company One funciona pela internet e atende empresas de qualquer cidade do Brasil. Você usa a plataforma no computador e no celular."}}, {"@type": "Question", "name": "Funciona só pelo WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O centro é a plataforma Company One, o escritório onde ficam a equipe, as tarefas e o histórico. O WhatsApp é um atalho para pedir e aprovar de qualquer lugar."}}, {"@type": "Question", "name": "A IA faz as coisas sem me perguntar?", "acceptedAnswer": {"@type": "Answer", "text": "Você define o que anda sozinho e o que precisa da sua aprovação. Por padrão, tudo que fala em nome da sua empresa ou envolve dinheiro passa por você."}}, {"@type": "Question", "name": "E se a IA errar?", "acceptedAnswer": {"@type": "Answer", "text": "Antes de qualquer coisa sair, você vê a prévia exata e o motivo. Pagamento e contrato pedem confirmação forte. Cada funcionário de IA tem limite de gasto por dia, e um botão pausa a equipe inteira na hora."}}, {"@type": "Question", "name": "Vai substituir meu contador ou as pessoas da minha empresa?", "acceptedAnswer": {"@type": "Answer", "text": "O contador continua responsável pela contabilidade: a equipe organiza e entrega tudo para ele. E as pessoas da empresa ficam livres do trabalho repetitivo para cuidar de cliente, venda e decisão."}}, {"@type": "Question", "name": "Ainda não tenho empresa. Posso começar?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. A Company One ajuda desde o nome, a marca e o domínio até o texto pronto para o contador abrir o CNPJ. Veja em Vou abrir empresa."}}]}</script>
@@ -97,14 +97,18 @@
 <section class="tour" id="plataforma">
   <div class="wrap tour__head">
     <h2 class="h2 tour__h">Conheça a sua equipe interna.</h2>
-    <p class="lead soft tour__lead">A Company One não é um robô de WhatsApp. É a equipe que cuida da gestão da sua empresa: contas, contratos, escalas e notas. Você acompanha tudo e aprova o que depende de você. Veja em dois minutos.</p>
+    <p class="lead soft tour__lead">A Company One não é um robô de WhatsApp. É a equipe que ajuda a abrir a empresa e depois cuida da gestão: contas, contratos, escalas e notas. Escolha o vídeo do seu momento.</p>
+    <div class="tour__abas" role="group" aria-label="Escolha o vídeo">
+      <button class="tour__aba is-on" id="video-1" type="button" data-video="abertura" aria-pressed="true"><span class="tour__aba-n">Vídeo 01</span><span class="tour__aba-t">Vou abrir ou regularizar</span></button>
+      <button class="tour__aba" id="video-2" type="button" data-video="filme" aria-pressed="false"><span class="tour__aba-n">Vídeo 02</span><span class="tour__aba-t">Já tenho empresa</span></button>
+    </div>
   </div>
   <div class="tour__stage">
     <div class="tour__main">
       <div class="tour__frame">
-        <video class="tour__video js-tour" playsinline preload="none" controls poster="assets/video/filme-capa.f24076b0.jpg" data-dur="124.56" aria-label="Vídeo com fala: conheça a Company One em dois minutos">
-          <source src="assets/video/filme-1280.46c76503.mp4" type="video/mp4">
-          <track kind="captions" src="assets/video/filme.d283c410.vtt" srclang="pt-BR" label="Português">
+        <video class="tour__video js-tour" playsinline preload="none" controls poster="assets/video/abertura-capa.8a6b42d6.jpg" aria-label="Vídeo com fala: como a Company One ajuda a abrir ou regularizar a sua empresa">
+          <source src="assets/video/abertura-1280.53033a2e.mp4" type="video/mp4">
+          <track kind="captions" src="assets/video/abertura.c4cc38ed.vtt" srclang="pt-BR" label="Português">
         </video>
         <button class="tour__big js-tour-big" type="button" hidden><svg class="tour__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Assistir com som</button>
       </div>
@@ -117,7 +121,18 @@
       </div>
     </div>
     <div class="tour__side">
-      <ol class="tour__segs">
+      <ol class="tour__segs" data-video="abertura" data-dur="112.68">
+        <li class="tour__li"><button class="tour__seg is-on" type="button" data-t="0" aria-current="true" aria-label="Parte 1 de 9: A pergunta. Quer abrir a empresa e não sabe por onde começar? Ou já vende, só que na informalidade?"><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">1</span><span class="tour__name">A pergunta</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Quer abrir a empresa e não sabe por onde começar? Ou já vende, só que na informalidade?</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="24.3" aria-label="Parte 2 de 9: A ideia. Você conta por texto ou áudio. A equipe sugere nomes ou testa o que você já escolheu."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">2</span><span class="tour__name">A ideia</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Você conta por texto ou áudio. A equipe sugere nomes ou testa o que você já escolheu.</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="31.8" aria-label="Parte 3 de 9: O nome. Domínio, Instagram e busca prévia no INPI, antes de você decidir."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">3</span><span class="tour__name">O nome</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Domínio, Instagram e busca prévia no INPI, antes de você decidir.</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="41.9" aria-label="Parte 4 de 9: A marca. Você registra o domínio, e a equipe cria a logomarca e a identidade."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">4</span><span class="tour__name">A marca</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Você registra o domínio, e a equipe cria a logomarca e a identidade.</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="48.7" aria-label="Parte 5 de 9: O contador. Objeto social, códigos de atividade e o texto pronto para ele abrir o CNPJ."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">5</span><span class="tour__name">O contador</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Objeto social, códigos de atividade e o texto pronto para ele abrir o CNPJ.</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="59.8" aria-label="Parte 6 de 9: Já trabalha informal. A equipe organiza o que você faz hoje e prepara o que o contador precisa."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">6</span><span class="tour__name">Já trabalha informal?</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">A equipe organiza o que você faz hoje e prepara o que o contador precisa.</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="68.5" aria-label="Parte 7 de 9: Portas abertas. A empresa abre, e a equipe já está pronta para trabalhar nela."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">7</span><span class="tour__name">Portas abertas</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">A empresa abre, e a equipe já está pronta para trabalhar nela.</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="73.5" aria-label="Parte 8 de 9: Depois. Financeiro, Administrativo, RH e Contábil continuam com você no dia a dia."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">8</span><span class="tour__name">Depois</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Financeiro, Administrativo, RH e Contábil continuam com você no dia a dia.</span></span></span></button></li>
+        <li class="tour__li"><button class="tour__seg" type="button" data-t="86.7" aria-label="Parte 9 de 9: O primeiro passo. Toda empresa grande, um dia, foi só uma ideia. A sua pode começar hoje."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">9</span><span class="tour__name">O primeiro passo</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Toda empresa grande, um dia, foi só uma ideia. A sua pode começar hoje.</span></span></span></button></li>
+      </ol>
+      <ol class="tour__segs" data-video="filme" data-dur="124.56" hidden>
         <li class="tour__li"><button class="tour__seg is-on" type="button" data-t="0" aria-current="true" aria-label="Parte 1 de 9: A pergunta. Quanto a sua empresa tem em caixa hoje? Se você precisou parar para pensar, este vídeo é para você."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">1</span><span class="tour__name">A pergunta</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Quanto a sua empresa tem em caixa hoje? Se você precisou parar para pensar, este vídeo é para você.</span></span></span></button></li>
         <li class="tour__li"><button class="tour__seg" type="button" data-t="32.2" aria-label="Parte 2 de 9: A equipe interna. Cada área com o seu funcionário de IA: Financeiro, Administrativo, RH e Contábil."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">2</span><span class="tour__name">A equipe interna</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">Cada área com o seu funcionário de IA: Financeiro, Administrativo, RH e Contábil.</span></span></span></button></li>
         <li class="tour__li"><button class="tour__seg" type="button" data-t="50.3" aria-label="Parte 3 de 9: O caixa. O saldo, o que entra e o que vence, com a fonte e o horário de cada número."><span class="tour__bar"><span class="tour__fill"></span></span><span class="tour__n">3</span><span class="tour__name">O caixa</span><span class="tour__desc"><span class="tour__desc-in"><span class="tour__desc-t">O saldo, o que entra e o que vence, com a fonte e o horário de cada número.</span></span></span></button></li>
@@ -130,7 +145,7 @@
       </ol>
       <div class="tour__cap js-tour-cap">
         <h3 class="tour__t js-tour-t">A pergunta</h3>
-        <p class="tour__d js-tour-d">Quanto a sua empresa tem em caixa hoje? Se você precisou parar para pensar, este vídeo é para você.</p>
+        <p class="tour__d js-tour-d">Quer abrir a empresa e não sabe por onde começar? Ou já vende, só que na informalidade?</p>
       </div>
     </div>
   </div>
@@ -441,6 +456,6 @@
 </footer>
 <a class="wa-float js-wa" data-origem="flutuante" href="https://wa.me/5527999836371" target="_blank" rel="noopener" aria-label="Falar com a Company One no WhatsApp"><svg class="wa-float__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 1.6.5 3.1 1.4 4.4L3.5 20.6l5.1-1.3c1.1.4 2.2.6 3.4.6 4.9 0 8.8-3.6 8.8-8.1S16.9 3.2 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.4 11.4h.01M12 11.4h.01M15.6 11.4h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="wa-float__t">WhatsApp</span></a>
 </div>
-<script src="assets/js/app.js?v=7564528a" defer></script>
+<script src="assets/js/app.js?v=e208706a" defer></script>
 </body>
 </html>
