@@ -590,13 +590,13 @@
     var btFull = $('.js-tour-full'), btBig = $('.js-tour-big');
     var VIDEOS = {
       abertura: {
-        grande: BASE + 'assets/video/abertura-1920.420c7111.mp4', medio: BASE + 'assets/video/abertura-1280.53033a2e.mp4', leve: BASE + 'assets/video/abertura-854.3513627b.mp4',
-        capa: BASE + 'assets/video/abertura-capa.8a6b42d6.jpg', legenda: BASE + 'assets/video/abertura.c4cc38ed.vtt', codigo: 1,
+        grande: BASE + 'assets/video/abertura-1920.48203378.mp4', medio: BASE + 'assets/video/abertura-1280.4a2404b9.mp4', leve: BASE + 'assets/video/abertura-854.71d0e6f9.mp4',
+        capa: BASE + 'assets/video/abertura-capa.8a6b42d6.jpg', legenda: BASE + 'assets/video/abertura.836f8ef6.vtt', codigo: 1,
         rotulo: 'Vídeo com fala: como a Company One ajuda a abrir ou regularizar a sua empresa'
       },
       filme: {
-        grande: BASE + 'assets/video/filme-1920.32420101.mp4', medio: BASE + 'assets/video/filme-1280.207f79bc.mp4', leve: BASE + 'assets/video/filme-854.24a8af15.mp4',
-        capa: BASE + 'assets/video/filme-capa.f24076b0.jpg', legenda: BASE + 'assets/video/filme.d283c410.vtt', codigo: 2,
+        grande: BASE + 'assets/video/filme-1920.ddb4df07.mp4', medio: BASE + 'assets/video/filme-1280.f495ef24.mp4', leve: BASE + 'assets/video/filme-854.7efb0b56.mp4',
+        capa: BASE + 'assets/video/filme-capa.f24076b0.jpg', legenda: BASE + 'assets/video/filme.3926181a.vtt', codigo: 2,
         rotulo: 'Vídeo com fala: a equipe interna que cuida da gestão da sua empresa'
       }
     };
