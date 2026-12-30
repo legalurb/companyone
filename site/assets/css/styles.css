@@ -456,8 +456,7 @@ button,input,textarea{font:inherit;color:inherit}
 .foot__a:hover{color:var(--red)}
 .foot__bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink)}
 .lince{display:inline-flex;align-items:center;gap:10px}
-.lince img{width:auto;height:30px}
-.lince b{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4E7492}
+.lince img{width:74px;height:auto}
 
 /* ---------- páginas internas ---------- */
 .doc{max-width:760px}
