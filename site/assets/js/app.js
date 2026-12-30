@@ -590,14 +590,14 @@
     var btFull = $('.js-tour-full'), btBig = $('.js-tour-big');
     var VIDEOS = {
       abertura: {
-        grande: BASE + 'assets/video/abertura-1920.48203378.mp4', medio: BASE + 'assets/video/abertura-1280.4a2404b9.mp4', leve: BASE + 'assets/video/abertura-854.71d0e6f9.mp4',
-        capa: BASE + 'assets/video/abertura-capa.8a6b42d6.jpg', legenda: BASE + 'assets/video/abertura.836f8ef6.vtt', codigo: 1,
-        rotulo: 'Vídeo com fala: como a Company One ajuda a abrir ou regularizar a sua empresa'
+        grande: BASE + 'assets/video/abertura-1920.aa57572a.mp4', medio: BASE + 'assets/video/abertura-1280.bd11ed2a.mp4', leve: BASE + 'assets/video/abertura-854.7ae15c69.mp4',
+        capa: BASE + 'assets/video/abertura-capa.26ff38c7.jpg', legenda: BASE + 'assets/video/abertura.7075c246.vtt', codigo: 1,
+        rotulo: 'Filme 01, com narração: para quem quer iniciar, abrindo ou formalizando a empresa'
       },
       filme: {
-        grande: BASE + 'assets/video/filme-1920.ddb4df07.mp4', medio: BASE + 'assets/video/filme-1280.f495ef24.mp4', leve: BASE + 'assets/video/filme-854.7efb0b56.mp4',
-        capa: BASE + 'assets/video/filme-capa.f24076b0.jpg', legenda: BASE + 'assets/video/filme.3926181a.vtt', codigo: 2,
-        rotulo: 'Vídeo com fala: a equipe interna que cuida da gestão da sua empresa'
+        grande: BASE + 'assets/video/filme-1920.e68d51b7.mp4', medio: BASE + 'assets/video/filme-1280.ea49e967.mp4', leve: BASE + 'assets/video/filme-854.b1c4892e.mp4',
+        capa: BASE + 'assets/video/filme-capa.12ab9767.jpg', legenda: BASE + 'assets/video/filme.7544b70c.vtt', codigo: 2,
+        rotulo: 'Filme 02, com narração: para quem já tem empresa e quer um escritório digital com IA'
       }
     };
     var telaCel = window.matchMedia ? window.matchMedia('(max-width: 700px)') : null;

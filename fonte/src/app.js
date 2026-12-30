@@ -592,12 +592,12 @@
       abertura: {
         grande: BASE + 'assets/video/abertura-1920.mp4', medio: BASE + 'assets/video/abertura-1280.mp4', leve: BASE + 'assets/video/abertura-854.mp4',
         capa: BASE + 'assets/video/abertura-capa.jpg', legenda: BASE + 'assets/video/abertura.vtt', codigo: 1,
-        rotulo: 'Vídeo com fala: como a Company One ajuda a abrir ou regularizar a sua empresa'
+        rotulo: 'Filme 01, com narração: para quem quer iniciar, abrindo ou formalizando a empresa'
       },
       filme: {
         grande: BASE + 'assets/video/filme-1920.mp4', medio: BASE + 'assets/video/filme-1280.mp4', leve: BASE + 'assets/video/filme-854.mp4',
         capa: BASE + 'assets/video/filme-capa.jpg', legenda: BASE + 'assets/video/filme.vtt', codigo: 2,
-        rotulo: 'Vídeo com fala: a equipe interna que cuida da gestão da sua empresa'
+        rotulo: 'Filme 02, com narração: para quem já tem empresa e quer um escritório digital com IA'
       }
     };
     var telaCel = window.matchMedia ? window.matchMedia('(max-width: 700px)') : null;

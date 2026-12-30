@@ -12,7 +12,7 @@ try:
             g.on('console',lambda m: er.append(m.text) if m.type=='error' else None); g.on('pageerror',lambda e: er.append(str(e)))
             S=lambda: g.evaluate(ST)
             g.goto('http://127.0.0.1:8766/index.html'); g.evaluate("document.querySelector('.tour__frame').scrollIntoView({block:'center'})"); g.wait_for_timeout(1500)
-            for aba,arq,t6,fim in [('abertura','abertura',65.0,115.8),('filme','filme',57.6,116.2)]:
+            for aba,arq,t6,fim in [('abertura','abertura',57.3,109.7),('filme','filme',74.6,125.5)]:
                 if aba=='filme': g.click('#video-2'); g.wait_for_timeout(700); g.evaluate("document.querySelector('.tour__frame').scrollIntoView({block:'center'})"); g.wait_for_timeout(500)
                 n=tag+' '+aba+': '; s=S(); ok(s['paused'] and s['big'] and s['bt']=='Tocar' and s['t']==0 and s['on']==1 and s['sw']<=0,n+'parado, com o botão de assistir'); g.screenshot(path=f'/tmp/site/shots/{arq}_{tag}_1.png')
                 g.click('.js-tour-big'); g.wait_for_timeout(2500); s=S(); print(s); ok(not s['paused'] and not s['muted'] and s['t']>1 and not s['big'] and s['src'].startswith(arq),n+'toca com som o arquivo certo')
